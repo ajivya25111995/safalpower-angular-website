@@ -1,0 +1,113 @@
+<div class="announcement">
+  <span class="announcement-dot"></span>
+  Cleaning solutions made with care <span class="announcement-divider">·</span> Manufacturer enquiries welcome
+</div>
+
+<header class="site-header">
+  <a class="brand" href="#home" aria-label="SafalPower home">
+    <span class="brand-mark"><span></span><span></span><span></span></span>
+    <span class="brand-copy"><strong>SAFAL<span>POWER</span></strong><small>SAFE CLEAN. HAPPY HOME.</small></span>
+  </a>
+  <nav class="desktop-nav" aria-label="Main navigation">
+    <a href="#products">Products</a><a href="#about">About us</a><a href="#why-us">Our promise</a><a href="#contact">Contact</a>
+  </nav>
+  <a class="header-cta" [href]="whatsappLink()" target="_blank" rel="noopener">Talk to us <span>↗</span></a>
+</header>
+
+<main>
+  <section class="hero" id="home">
+    <div class="hero-copy">
+      <div class="eyebrow"><span class="eyebrow-line"></span> EVERYDAY CLEANING, REIMAGINED</div>
+      <h1>A cleaner space.<br><em>A brighter</em> everyday.</h1>
+      <p class="hero-lead">Thoughtful cleaning essentials for homes, workplaces and the spaces in between. Made by SafalPower, with care in every drop.</p>
+      <div class="hero-actions">
+        <a class="btn btn-dark" href="#products">Explore our products <span>↗</span></a>
+        <a class="text-link" href="#about">Discover SafalPower <span>→</span></a>
+      </div>
+      <div class="hero-proof">
+        <div class="proof-icon">✳</div>
+        <div><strong>One brand. Many ways to clean.</strong><small>From laundry day to the final finishing touch.</small></div>
+      </div>
+    </div>
+    <div class="hero-art" aria-label="Abstract illustration of cleaning product bottles">
+      <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+      <div class="art-spark spark-one">✳</div><div class="art-spark spark-two">✦</div>
+      <div class="art-caption"><span>01 / 08</span><span>THE SAFALPOWER RANGE</span></div>
+      <div class="bottle bottle-back"><div class="bottle-cap"></div><div class="bottle-neck"></div><div class="bottle-body"><span class="bottle-brand">SAFAL<br>POWER</span><span class="bottle-rule"></span><span class="bottle-name">FLOOR<br>CLEANER</span><span class="bottle-small">FRESH · CLEAN · CARE</span></div></div>
+      <div class="bottle bottle-front"><div class="bottle-cap"></div><div class="bottle-neck"></div><div class="bottle-body"><span class="bottle-brand">SAFAL<br>POWER</span><span class="bottle-rule"></span><span class="bottle-name">DISHWASH<br>LIQUID</span><span class="bottle-small">A LITTLE GOES A LONG WAY</span></div></div>
+      <div class="art-stamp"><span>MADE</span><strong>WITH<br>CARE</strong><span>BY SAFALPOWER</span></div>
+    </div>
+    <div class="hero-bottom"><span>01 — CLEANING FOR EVERYDAY LIFE</span><span>SCROLL TO EXPLORE ↓</span></div>
+  </section>
+
+  <section class="intro-strip">
+    <p>THE CLEAN YOU NEED, <strong>THE CARE YOU DESERVE.</strong></p>
+    <span>SAFALPOWER · CLEANING SOLUTIONS</span>
+  </section>
+
+  <section class="products-section section-pad" id="products">
+    <div class="section-heading">
+      <div><div class="eyebrow"><span class="eyebrow-line"></span> THE PRODUCT COLLECTION</div><h2>Made for every<br><em>kind of clean.</em></h2></div>
+      <p>From the laundry basket to the kitchen sink, discover everyday cleaning essentials for the spaces that matter most.</p>
+    </div>
+    <div class="filters" aria-label="Filter products">
+      <button *ngFor="let category of categories" [class.active]="activeCategory === category" (click)="setCategory(category)">{{ category }}</button>
+    </div>
+    <div class="product-grid">
+      <article class="product-card" *ngFor="let product of filteredProducts">
+        <div class="product-visual" [ngClass]="product.tone">
+          <span class="product-index">SP / {{ products.indexOf(product) + 1 | number:'2.0' }}</span>
+          <div class="mini-bottle"><div class="mini-cap"></div><div class="mini-neck"></div><div class="mini-label"><b>SAFAL<br>POWER</b><i>{{ product.name }}</i></div></div>
+          <span class="product-icon">{{ product.icon }}</span>
+        </div>
+        <div class="product-info"><div><span class="product-category">{{ product.category }}</span><h3>{{ product.name }}</h3></div><span class="product-arrow">↗</span></div>
+        <p>{{ product.description }}</p>
+      </article>
+    </div>
+    <div class="product-note"><span>✳</span> Product packaging, sizes and availability may vary. Contact us for the current range and product details.</div>
+  </section>
+
+  <section class="about-section" id="about">
+    <div class="about-visual">
+      <div class="about-circle circle-a"></div><div class="about-circle circle-b"></div>
+      <div class="about-quote"><span>OUR PHILOSOPHY</span><strong>Clean spaces.<br>Happier places.</strong><i>✳</i></div>
+      <div class="about-side-note">A LITTLE CARE<br>GOES A LONG WAY</div>
+    </div>
+    <div class="about-copy">
+      <div class="eyebrow"><span class="eyebrow-line"></span> A LITTLE ABOUT US</div>
+      <h2>Good cleaning is<br><em>everyday care.</em></h2>
+      <p class="about-lead">At SafalPower, we believe a clean environment makes everyday life feel better.</p>
+      <p>We are a cleaning-products manufacturer bringing together practical essentials for laundry, kitchens, bathrooms and living spaces. Our goal is simple: offer a useful range, dependable service and a brand you can reach with confidence.</p>
+      <div class="signature"><span class="signature-line"></span><div><strong>Ajay Panchal</strong><small>SafalPower</small></div></div>
+    </div>
+  </section>
+
+  <section class="promise-section section-pad" id="why-us">
+    <div class="promise-top"><div class="eyebrow"><span class="eyebrow-line"></span> THE SAFALPOWER PROMISE</div><h2>Everyday essentials.<br><em>A thoughtful approach.</em></h2></div>
+    <div class="promise-grid">
+      <div class="promise-item"><span class="promise-number">01</span><div class="promise-symbol">✳</div><h3>A useful range</h3><p>Cleaning essentials across laundry, kitchen, bathroom and home care.</p></div>
+      <div class="promise-item"><span class="promise-number">02</span><div class="promise-symbol">⌂</div><h3>Made by a manufacturer</h3><p>Speak directly with our team about products, availability and requirements.</p></div>
+      <div class="promise-item"><span class="promise-number">03</span><div class="promise-symbol">♡</div><h3>Care in every detail</h3><p>A people-first approach to helping customers find the right cleaning essentials.</p></div>
+    </div>
+  </section>
+
+  <section class="contact-section" id="contact">
+    <div class="contact-main">
+      <div class="eyebrow light"><span class="eyebrow-line"></span> LET'S CONNECT</div>
+      <h2>Ready for a<br><em>better kind of clean?</em></h2>
+      <p>For product enquiries, availability or manufacturing-related discussions, get in touch with SafalPower.</p>
+      <a class="btn btn-light" [href]="whatsappLink()" target="_blank" rel="noopener">Start a WhatsApp conversation <span>↗</span></a>
+    </div>
+    <div class="contact-details">
+      <div class="contact-detail"><span>CALL / WHATSAPP</span><a href="tel:+917046328876">+91 70463 28876 ↗</a></div>
+      <div class="contact-detail"><span>FACTORY ADDRESS</span><p>Plot No. 37, Selvino 2,<br>Bakrol, Gujarat, India</p></div>
+      <div class="contact-detail"><span>CONTACT PERSON</span><p>Ajay Panchal<br><small>SafalPower</small></p></div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <a class="brand footer-brand" href="#home"><span class="brand-mark"><span></span><span></span><span></span></span><span class="brand-copy"><strong>SAFAL<span>POWER</span></strong><small>SAFE CLEAN. HAPPY HOME.</small></span></a>
+  <span>© {{ 2026 }} SafalPower. All rights reserved.</span>
+  <a href="#home">BACK TO TOP ↑</a>
+</footer>
